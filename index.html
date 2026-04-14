@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pagani Zonda R | The Art of Velocity</title>
+  <meta name="description" content="Experience the Pagani Zonda R — 750HP, Carbon Fiber Monocoque, the pinnacle of Italian automotive engineering. An immersive scroll-driven showcase." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles/globals.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-pagani">LAMBORGHINI</span>
+        <span class="logo-divider">|</span>
+        <span class="logo-zonda">ZONDA R</span>
+      </div>
+      <div class="nav-links">
+        <a href="#specs" class="nav-link">Specs</a>
+        <a href="#features" class="nav-link">Design</a>
+        <a href="#inquire" class="nav-btn" id="inquire-btn">INQUIRE</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════ MAIN ═══════════════════════════ -->
+  <main>
+
+    <!-- ═══════ SCROLL SEQUENCE (sticky 600vh) ═══════ -->
+    <section id="scroll-container">
+      <div id="sticky-viewport">
+
+        <!-- Canvas Layer (z-index 0) -->
+        <canvas id="zonda-canvas"></canvas>
+
+        <!-- Radial vignette overlay -->
+        <div id="vignette"></div>
+
+        <!-- HUD Experience Layer (z-index 10) -->
+        <div id="hud-overlay">
+
+          <!-- PHASE 1: HERO (0% - 33%) -->
+          <div class="hud-phase" id="phase-hero">
+            <div class="hud-top-bar">
+              <span class="hud-label">SERIES PRODUCTION</span>
+              <span class="hud-label">NO. <span class="gold">001</span> / 015</span>
+            </div>
+
+            <div class="hero-content">
+              <div class="hero-eyebrow">
+                <div class="eyebrow-line"></div>
+                <span>PAGANI AUTOMOBILI · 2010</span>
+                <div class="eyebrow-line"></div>
+              </div>
+              <h1 class="hero-title">
+                <span class="title-pagani">LAMBORGHINI</span>
+                <span class="title-r">R</span>
+              </h1>
+              <p class="hero-tagline">The Art of Velocity</p>
+              <div class="hero-price-block">
+                <span class="price-label">STARTING FROM</span>
+                <span class="price-value">€ 1,500,000</span>
+              </div>
+              <div class="hero-actions">
+                <a href="#inquire" class="btn-primary" id="hero-inquire">INQUIRE NOW</a>
+                <a href="#specs" class="btn-ghost">EXPLORE SPECS</a>
+              </div>
+            </div>
+
+            <div class="hud-corner hud-corner-br">
+              <div class="hud-corner-stat">
+                <span class="stat-val">750</span>
+                <span class="stat-unit">HP</span>
+              </div>
+              <div class="hud-corner-stat">
+                <span class="stat-val">6.0</span>
+                <span class="stat-unit">L V12</span>
+              </div>
+            </div>
+
+            <div class="scan-line" id="scan-line"></div>
+          </div>
+
+          <!-- PHASE 2: DESIGN (33% - 66%) -->
+          <div class="hud-phase hidden" id="phase-design">
+            <div class="hud-top-bar">
+              <span class="hud-label">CHAPTER <span class="gold">02</span></span>
+              <span class="hud-label">AERODYNAMIC ARCHITECTURE</span>
+            </div>
+
+            <div class="design-content">
+              <div class="phase-chapter">02 / DESIGN</div>
+              <h2 class="phase-title">Carbon Fiber<br/><em>Monocoque</em></h2>
+              <div class="phase-divider"></div>
+              <p class="phase-body">
+                Crafted from military-grade carbon fiber and titanium, the Zonda R's 
+                skeleton weighs a mere <strong class="gold">1,070 kg</strong>. Every surface breathes aerodynamic 
+                purpose — zero compromise between form and function.
+              </p>
+              <ul class="design-stats">
+                <li>
+                  <span class="ds-label">Dry Weight</span>
+                  <span class="ds-sep"></span>
+                  <span class="ds-val">1,070 kg</span>
+                </li>
+                <li>
+                  <span class="ds-label">Downforce</span>
+                  <span class="ds-sep"></span>
+                  <span class="ds-val">2,600 N @ 200km/h</span>
+                </li>
+                <li>
+                  <span class="ds-label">Body Material</span>
+                  <span class="ds-sep"></span>
+                  <span class="ds-val">Carbon / Titanium</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="design-hud-right">
+              <div class="radial-stat">
+                <svg viewBox="0 0 100 100" class="radial-svg">
+                  <circle class="radial-bg" cx="50" cy="50" r="42" />
+                  <circle class="radial-fill" cx="50" cy="50" r="42" id="radial-circle" stroke-dasharray="264" stroke-dashoffset="66" />
+                </svg>
+                <div class="radial-label">
+                  <span class="radial-num">75%</span>
+                  <span class="radial-desc">AERO EFFICIENCY</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PHASE 3: ENGINE (66% - 100%) -->
+          <div class="hud-phase hidden" id="phase-engine">
+            <div class="hud-top-bar">
+              <span class="hud-label">CHAPTER <span class="gold">03</span></span>
+              <span class="hud-label">POWERTRAIN ANALYSIS</span>
+            </div>
+
+            <div class="engine-content">
+              <div class="phase-chapter">03 / ENGINE</div>
+              <h2 class="phase-title">Mercedes-AMG<br/><em>V12 · 6.0L</em></h2>
+              <div class="phase-divider"></div>
+              <p class="phase-body">
+                A naturally aspirated AMG V12 producing raw, unbridled power — 
+                tuned to a razor's edge for circuit dominance. Every rev tells a story 
+                written in fire and carbon.
+              </p>
+            </div>
+
+            <div class="engine-specs-right">
+              <div class="spec-block">
+                <div class="spec-item" style="--i:0">
+                  <span class="spec-label">MAX POWER</span>
+                  <span class="spec-bar-wrap"><span class="spec-bar" style="--w:100%"></span></span>
+                  <span class="spec-value">750 <em>HP</em></span>
+                </div>
+                <div class="spec-item" style="--i:1">
+                  <span class="spec-label">MAX TORQUE</span>
+                  <span class="spec-bar-wrap"><span class="spec-bar" style="--w:88%"></span></span>
+                  <span class="spec-value">710 <em>Nm</em></span>
+                </div>
+                <div class="spec-item" style="--i:2">
+                  <span class="spec-label">TOP SPEED</span>
+                  <span class="spec-bar-wrap"><span class="spec-bar" style="--w:93%"></span></span>
+                  <span class="spec-value">350 <em>km/h</em></span>
+                </div>
+                <div class="spec-item" style="--i:3">
+                  <span class="spec-label">0–100 km/h</span>
+                  <span class="spec-bar-wrap"><span class="spec-bar" style="--w:96%"></span></span>
+                  <span class="spec-value">2.7 <em>sec</em></span>
+                </div>
+                <div class="spec-item" style="--i:4">
+                  <span class="spec-label">REDLINE</span>
+                  <span class="spec-bar-wrap"><span class="spec-bar" style="--w:76%"></span></span>
+                  <span class="spec-value">8,200 <em>RPM</em></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HUD frame corners (always visible) -->
+          <div class="frame-corner fc-tl"></div>
+          <div class="frame-corner fc-tr"></div>
+          <div class="frame-corner fc-bl"></div>
+          <div class="frame-corner fc-br"></div>
+
+          <!-- Progress bar -->
+          <div id="progress-bar-wrap">
+            <div id="progress-bar-fill"></div>
+            <span id="progress-label">000</span>
+          </div>
+
+        </div><!-- /hud-overlay -->
+
+      </div><!-- /sticky-viewport -->
+    </section>
+
+    <!-- ═══════ SPECS GRID ═══════ -->
+    <section id="specs" class="section-below">
+      <div class="section-inner">
+        <div class="section-header">
+          <div class="section-eyebrow">TECHNICAL DATA</div>
+          <h2 class="section-title">Full Specification</h2>
+          <div class="section-underline"></div>
+        </div>
+        <div class="specs-grid">
+          <div class="spec-card" data-reveal>
+            <div class="spec-card-icon">⚡</div>
+            <div class="spec-card-label">ENGINE</div>
+            <div class="spec-card-value">6.0L AMG V12</div>
+            <div class="spec-card-sub">Naturally Aspirated</div>
+          </div>
+          <div class="spec-card" data-reveal>
+            <div class="spec-card-icon">🔥</div>
+            <div class="spec-card-label">POWER OUTPUT</div>
+            <div class="spec-card-value">750 HP</div>
+            <div class="spec-card-sub">@ 7,500 RPM</div>
+          </div>
+          <div class="spec-card" data-reveal>
+            <div class="spec-card-icon">💨</div>
+            <div class="spec-card-label">TOP SPEED</div>
+            <div class="spec-card-value">350 km/h</div>
+            <div class="spec-card-sub">217 mph</div>
+          </div>
+          <div class="spec-card" data-reveal>
+            <div class="spec-card-icon">⏱</div>
+            <div class="spec-card-label">0–100 km/h</div>
+            <div class="spec-card-value">2.7 sec</div>
+            <div class="spec-card-sub">Launch Control</div>
+          </div>
+          <div class="spec-card" data-reveal>
+            <div class="spec-card-icon">⚖️</div>
+            <div class="spec-card-label">DRY WEIGHT</div>
+            <div class="spec-card-value">1,070 kg</div>
+            <div class="spec-card-sub">Carbon Monocoque</div>
+          </div>
+          <div class="spec-card" data-reveal>
+            <div class="spec-card-icon">🏎</div>
+            <div class="spec-card-label">PRODUCTION</div>
+            <div class="spec-card-value">15 Units</div>
+            <div class="spec-card-sub">Track Only · 2010</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ FEATURES ═══════ -->
+    <section id="features" class="section-below section-dark">
+      <div class="section-inner">
+        <div class="section-header">
+          <div class="section-eyebrow">DESIGN PHILOSOPHY</div>
+          <h2 class="section-title">Engineered Without Compromise</h2>
+          <div class="section-underline"></div>
+        </div>
+        <div class="features-grid">
+          <div class="feature-item" data-reveal>
+            <div class="feature-num">01</div>
+            <h3 class="feature-title">Aero-Optimised Body</h3>
+            <p class="feature-desc">Every surface sculpted in a wind tunnel — delivering 2,600N of downforce at 200 km/h without a single compromise on visual elegance.</p>
+          </div>
+          <div class="feature-item" data-reveal>
+            <div class="feature-num">02</div>
+            <h3 class="feature-title">Pagani Carbotanium™</h3>
+            <p class="feature-desc">A proprietary weave of carbon fiber and titanium fibers, creating a material lighter and stronger than either element alone.</p>
+          </div>
+          <div class="feature-item" data-reveal>
+            <div class="feature-num">03</div>
+            <h3 class="feature-title">Xtrac Sequential Gearbox</h3>
+            <p class="feature-desc">6-speed sequential racing transmission with lightning-fast paddle shifts — designed for circuit-level precision and responsiveness.</p>
+          </div>
+          <div class="feature-item" data-reveal>
+            <div class="feature-num">04</div>
+            <h3 class="feature-title">Brembo Carbon Ceramics</h3>
+            <p class="feature-desc">380mm carbon-ceramic brake discs with 8-piston calipers, developed in collaboration with Brembo for track-grade stopping power.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ INQUIRE / CTA ═══════ -->
+    <section id="inquire" class="section-below cta-section">
+      <div class="section-inner cta-inner">
+        <div class="cta-badge">EXCLUSIVE · 15 UNITS WORLDWIDE</div>
+        <h2 class="cta-title">Own a<br/><span class="gold">Masterpiece</span></h2>
+        <p class="cta-body">The Pagani Zonda R is available exclusively through Official Pagani Dealerships. Each unit is hand-assembled at the Atelier in San Cesario sul Panaro, Italy.</p>
+        <div class="cta-actions">
+          <button class="btn-primary btn-large" onclick="document.getElementById('contact-modal').classList.add('open')">REQUEST ALLOCATION</button>
+          <a href="https://www.pagani.com" target="_blank" class="btn-ghost">VISIT PAGANI.COM</a>
+        </div>
+        <div class="cta-location">
+          <span class="loc-dot"></span>
+          Pagani Automobili · San Cesario sul Panaro, Modena, Italy
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ FOOTER ═══════ -->
+    <footer id="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo">PAGANI</div>
+          <div class="footer-tagline">Per Aspera Ad Astra</div>
+        </div>
+        <div class="footer-links">
+          <a href="#specs">Specifications</a>
+          <a href="#features">Design</a>
+          <a href="#inquire">Inquire</a>
+        </div>
+        <div class="footer-legal">
+          © 2010 Pagani Automobili S.p.A. All Rights Reserved.<br/>
+          This is a fan tribute showcase. Pagani® is a registered trademark.
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ═══════ CONTACT MODAL ═══════ -->
+  <div id="contact-modal">
+    <div class="modal-backdrop" onclick="document.getElementById('contact-modal').classList.remove('open')"></div>
+    <div class="modal-box">
+      <button class="modal-close" onclick="document.getElementById('contact-modal').classList.remove('open')">✕</button>
+      <div class="modal-header">
+        <div class="modal-eyebrow">PAGANI AUTOMOBILI</div>
+        <h3 class="modal-title">Request Allocation</h3>
+      </div>
+      <form class="modal-form" onsubmit="handleInquiry(event)">
+        <div class="form-group">
+          <label for="f-name">Full Name</label>
+          <input type="text" id="f-name" placeholder="Leonardo Moretti" required />
+        </div>
+        <div class="form-group">
+          <label for="f-email">Email Address</label>
+          <input type="email" id="f-email" placeholder="inquire@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="f-country">Country of Residence</label>
+          <input type="text" id="f-country" placeholder="Italy" required />
+        </div>
+        <div class="form-group">
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" placeholder="I am interested in the Pagani Zonda R..." rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn-primary btn-full">SUBMIT INQUIRY</button>
+      </form>
+      <div class="modal-success hidden" id="modal-success">
+        <div class="success-icon">✓</div>
+        <div class="success-title">Inquiry Received</div>
+        <div class="success-body">Our specialists will contact you within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading screen -->
+  <div id="loading-screen">
+    <div class="loading-inner">
+      <div class="loading-logo">PAGANI</div>
+      <div class="loading-sub">ZONDA R</div>
+      <div class="loading-bar-wrap">
+        <div class="loading-bar" id="loading-bar"></div>
+      </div>
+      <div class="loading-pct" id="loading-pct">0%</div>
+      <div class="loading-hint">Loading 240 frames · Please wait</div>
+    </div>
+  </div>
+
+  <script src="scripts/main.js"></script>
+</body>
+</html>
